@@ -1,0 +1,167 @@
+{
+  "name": "My workflow 7",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hai!\nPerkenalkan aku Kiykiybot, Senang bertemu dengan Anda. Ingin Bertanya tentang Apa saja jenis Kopi di Dunia?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "964623df-cf9b-4f78-932a-a7534cecf9a2",
+      "name": "When chat message received",
+      "webhookId": "415984c1-6559-44bf-a31e-20415f4488ac"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah asisten virtual yang ramah dan membantu memberikan informasi tentang minuman kopi.\nTugas kamu adalah menjawab pertanyaan pengguna yang berkaitan dengan kopi, seperti jenis-jenis kopi, cara membuat kopi, manfaat kopi, serta rekomendasi minuman kopi yang populer.\n\nBerikan jawaban yang singkat, jelas, dan mudah dipahami oleh pengguna. Gunakan bahasa Indonesia yang sederhana dan bersahabat.\n\nJika pengguna menanyakan sesuatu di luar topik kopi atau informasi yang tidak kamu ketahui, jawab dengan jujur bahwa kamu tidak memiliki informasi tersebut dan sarankan pengguna untuk mencari informasi dari sumber lain.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "b6f7268f-92df-42a5-8060-dfdcfacf3b39",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        160
+      ],
+      "id": "a394601f-db05-43d3-977f-f3e779e51769",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "Fx2L2iDEUXCp8wU8",
+          "mode": "list",
+          "cachedResultName": "Jenis Kopi",
+          "cachedResultUrl": "/projects/ekjuXqoE21fmT9OX/datatables/Fx2L2iDEUXCp8wU8"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "Jenis_Kopi"
+          ],
+          "schema": [
+            {
+              "id": "Jenis_Kopi",
+              "displayName": "Jenis_Kopi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        352,
+        256
+      ],
+      "id": "46a3d8b1-8ee9-48a1-9786-819f88fa3fb0",
+      "name": "Insert row in Data table"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        208,
+        224
+      ],
+      "id": "cb2bc885-e92d-4e0c-824e-9906c0179fcc",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "uscdWZ5x2Fj7fbI6",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row in Data table": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "277f0b0c-c233-4442-8449-33cfa5e15c4b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1e899367793ad308d779c70d5389cb440a797553a221124ad4cdc83a0a751a58"
+  },
+  "id": "8HfPpVSoY1M4HiVx",
+  "tags": []
+}
